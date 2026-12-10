@@ -224,7 +224,8 @@ footer a:hover{color:var(--gold)}
       All requested quotes, rate calculations, and consultation models are non-binding premium estimates utilizing available state rate grids; final policy approvals, pricing tiers, features, and product availability are determined solely by individual insurance carrier underwriting guidelines. Cash value permanent life insurance policies, including Indexed Universal Life (IUL) architectures, involve internal cost structures, fees, and distinct charges. These products are fundamentally insurance vehicles designed for death benefit protection and asset continuity—they are not an investment, and any projected cash growth or non-guaranteed values are subject to market index performance fluctuations and are never guaranteed. 
       <br><br>
       Replacing or surrendering an existing outside policy may carry serious hidden tax penalties, costs, or long-term coverage disadvantages. Clients are explicitly advised to never cancel or drop any active policy until a new replacement contract has been officially approved, issued, and verified in force by the receiving carrier. All information, definitions, and FAQ responses on this site are designed strictly for general education and asset protection awareness; nothing contained herein constitutes professional tax, legal, or investment advice. Any potential premium savings or increases to your current coverage limits uncovered during a policy audit are conditional and are not guaranteed.
-<br><br>© <span id="yr"></span> 2026 Christopher Chau. All rights reserved.
+<br><br>© <span id="yr"></span> Christopher Chau. All rights reserved.
+
     </div>
   </div>
 </footer>
@@ -234,42 +235,37 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 
 const form = document.getElementById('intakeForm');
 const statusEl = document.getElementById('status');
+
 form.addEventListener('submit', async (e) => {
   e.preventDefault();
   statusEl.style.color = '#5F6B7A';
   statusEl.textContent = 'Sending…';
 
+  // Capture Eastern Time for TCPA compliance before building FormData
+  const now = new Date();
+  document.getElementById('tcpa_timestamp').value = now.toLocaleString('en-US', {
+    timeZone: 'America/New_York',
+    timeZoneName: 'short'
+  });
+
   const data = new FormData(form);
-  const picks = data.getAll('interest');
-  data.delete('interest');
-  data.set('Interests', picks.length ? picks.join(', ') : 'None selected');
 
   try {
-    const res = await fetch(form.action, { method:'POST', body:data, headers:{'Accept':'application/json'} });
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    });
     if (!res.ok) throw new Error();
     form.reset();
     statusEl.style.color = '#2E7D32';
     statusEl.textContent = 'Thank you! I received your request and will reach out at your chosen time.';
   } catch {
     statusEl.style.color = '#B3261E';
-    statusEl.innerHTML = 'Something went wrong. Please call 617-959-3437 or email <a href="mailto:cchau.insurance@gmail.com" style="color:inherit">cchau.insurance@gmail.com</a>.';
+    statusEl.innerHTML = 'Something went wrong. Please call 617-959-3437 or email <a href="mailto:info@chaulegacygroup.com" style="color:inherit">info@chaulegacygroup.com</a>.';
   }
 });
-  <!-- JavaScript to capture and push Eastern Time to your hidden field -->
-<script>
-  document.getElementById("intakeForm").addEventListener("submit", function() {
-    // Calculates the exact current moment locked to Eastern Time
-    const now = new Date();
-    const easternTimeStr = now.toLocaleString("en-US", {
-      timeZone: "America/New_York",
-      timeZoneName: "short"
-    });
-
-    // Drops the Eastern Time record directly into your hidden form field before sending
-    document.getElementById("tcpa_timestamp").value = easternTimeStr;
-  });
-</script>
-
 </script>
 </body>
 </html>
+
